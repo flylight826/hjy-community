@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.msb.hjycommunity.community.mapper.HjyCommunityMapper">
+    <select id="queryList" parameterType="hjyCommunity" resultType="hjyCommunityDto">
+        SELECT
+            *,
+            s1.name as community_province_name,
+            s2.name as community_city_name,
+            s3.name as community_town_name
+        FROM
+            hjy_community hc
+                left JOIN sys_area s1 ON hc.community_province_code = s1.code
+                left JOIN sys_area s2 ON hc.community_city_code = s2.code
+                left JOIN sys_area s3 ON hc.community_town_code = s3.code
+        <where>
+            <if test="communityName != null and communityName != ''">
+                and hc.community_name like concat('%',#{communityName},'%')
+            </if>
+            <if test="communityCode != null and communityCode != ''">
+                and hc.community_code = #{communityCode}
+            </if>
+        </where>
+    </select>
+</mapper>
