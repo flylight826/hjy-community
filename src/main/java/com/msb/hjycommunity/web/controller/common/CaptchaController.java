@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import javax.servlet.http.HttpServletResponse;
+import java.time.Duration;
 
 /**
  * @author flylight
@@ -32,7 +33,7 @@ public class CaptchaController {
         String code = specCaptcha.text().toLowerCase();
 
         //保存到redis
-        redisTemplate.opsForValue().set(key,code);
+        redisTemplate.opsForValue().set(key,code, Duration.ofMinutes(5));
         return ChainedMap.create().set("uuid", uuid).set("img", specCaptcha.toBase64());
     }
 }
