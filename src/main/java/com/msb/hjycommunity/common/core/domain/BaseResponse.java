@@ -14,7 +14,7 @@ import java.io.Serializable;
 public class BaseResponse<T> implements Serializable {
     private static final long serialVersionUID = 1901152752394073986L;
     /*响应状态码*/
-    private String code;
+    private int code;
     /*响应结果描述*/
     private String msg;
     /*返回的数据*/
@@ -30,7 +30,7 @@ public class BaseResponse<T> implements Serializable {
      */
     public static <T> BaseResponse<T> success(T data) {
         BaseResponse<T> response = new BaseResponse<>();
-        response.setCode(ResultCode.SUCCESS.getCode());
+        response.setCode(Integer.parseInt(ResultCode.SUCCESS.getCode()));
         response.setMsg(ResultCode.SUCCESS.getMessage());
         response.setData(data);
         response.setSuccess(true);
@@ -45,7 +45,7 @@ public class BaseResponse<T> implements Serializable {
      */
     public static <T> BaseResponse<T> fail(String message) {
         BaseResponse<T> response = new BaseResponse<>();
-        response.setCode(ResultCode.ERROR.getCode());
+        response.setCode(Integer.parseInt(ResultCode.ERROR.getCode()));
         response.setMsg(message);
         return response;
     }
@@ -60,14 +60,14 @@ public class BaseResponse<T> implements Serializable {
      */
     public static <T> BaseResponse<T> fail(String code, String message) {
         BaseResponse<T> response = new BaseResponse<>();
-        response.setCode(code);
+        response.setCode(Integer.parseInt(code));
         response.setMsg(message);
         return response;
     }
 
     public static <T> BaseResponse<T> fail(String code, String message, boolean success) {
         BaseResponse<T> response = new BaseResponse<>();
-        response.setCode(code);
+        response.setCode(Integer.parseInt(code));
         response.setMsg(message);
         response.setSuccess(success);
         return response;

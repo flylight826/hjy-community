@@ -6,6 +6,8 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 import org.springframework.web.filter.CorsFilter;
 
+import java.util.Collections;
+
 /**
  * @author flylight
  * @version 1.0
@@ -22,13 +24,19 @@ public class ResourcesConfig {
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
 
         CorsConfiguration config = new CorsConfiguration();
+        // 允许凭证
         config.setAllowCredentials(true);
+
         // 设置访问源地址
         config.addAllowedOriginPattern("*");
+        //config.setAllowedOriginPatterns(Collections.singletonList("*"));
+
         // 设置访问源请求头
-        config.addAllowedHeader("*");
+        config.addAllowedHeader(CorsConfiguration.ALL);
+
         // 设置访问源请求方法
-        config.addAllowedMethod("*");
+        config.addAllowedMethod(CorsConfiguration.ALL);
+
         // 对接口配置跨域设置
         source.registerCorsConfiguration("/**", config);
         return new CorsFilter(source);
