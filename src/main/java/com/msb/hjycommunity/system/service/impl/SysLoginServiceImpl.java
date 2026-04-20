@@ -1,14 +1,12 @@
 package com.msb.hjycommunity.system.service.impl;
 
-import com.msb.hjycommunity.common.core.exception.BaseException;
 import com.msb.hjycommunity.common.core.exception.UserPasswordNotMatchException;
-import com.msb.hjycommunity.common.utils.Constants;
+import com.msb.hjycommunity.common.constant.Constants;
 import com.msb.hjycommunity.common.utils.RedisCache;
 import com.msb.hjycommunity.common.core.exception.CaptchaNotMatchException;
 import com.msb.hjycommunity.system.domain.LoginUser;
 import com.msb.hjycommunity.system.service.SysLoginService;
 import com.msb.hjycommunity.system.service.TokenService;
-import org.apache.poi.ss.formula.functions.T;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;

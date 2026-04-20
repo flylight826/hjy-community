@@ -1,4 +1,4 @@
-package com.msb.hjycommunity.common.utils;
+package com.msb.hjycommunity.common.constant;
 
 /**
  * 通用常量类

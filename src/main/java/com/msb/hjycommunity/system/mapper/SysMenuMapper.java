@@ -22,20 +22,20 @@ public interface SysMenuMapper extends BaseMapper<SysMenu> {
      */
     public List<String> selectMenuPermissionByUserId(Long userId);
 
-//    /**
-//     * 用户为admin 查询全部的菜单信息
-//     * @param
-//     * @return: java.util.List<com.msb.hjycommunity.system.domain.SysMenu>
-//     */
-//    public List<SysMenu> selectMenuTreeAll();
-//
-//
-//    /**
-//     * 根据用户id 查询菜单信息
-//     * @param
-//     * @return: java.util.List<com.msb.hjycommunity.system.domain.SysMenu>
-//     */
-//    public List<SysMenu> selectMenuTreeByUserId(Long userId);
+    /**
+     * 用户为admin 查询全部的菜单信息
+     * @param
+     * @return: java.util.List<com.msb.hjycommunity.system.domain.SysMenu>
+     */
+    public List<SysMenu> selectMenuTreeAll();
+
+
+    /**
+     * 根据用户id 查询菜单信息
+     * @param
+     * @return: java.util.List<com.msb.hjycommunity.system.domain.SysMenu>
+     */
+    public List<SysMenu> selectMenuTreeByUserId(Long userId);
 //
 //
 //    /**

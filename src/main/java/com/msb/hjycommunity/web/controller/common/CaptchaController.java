@@ -1,7 +1,7 @@
 package com.msb.hjycommunity.web.controller.common;
 
 import com.msb.hjycommunity.common.utils.ChainedMap;
-import com.msb.hjycommunity.common.utils.Constants;
+import com.msb.hjycommunity.common.constant.Constants;
 import com.msb.hjycommunity.common.utils.UUIDUtils;
 import com.wf.captcha.SpecCaptcha;
 import org.springframework.beans.factory.annotation.Autowired;

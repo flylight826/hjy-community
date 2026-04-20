@@ -1,7 +1,7 @@
 package com.msb.hjycommunity.system.service.impl;
 
 import com.baomidou.mybatisplus.core.toolkit.StringUtils;
-import com.msb.hjycommunity.common.utils.Constants;
+import com.msb.hjycommunity.common.constant.Constants;
 import com.msb.hjycommunity.common.utils.RedisCache;
 import com.msb.hjycommunity.common.utils.UUIDUtils;
 import com.msb.hjycommunity.system.domain.LoginUser;
