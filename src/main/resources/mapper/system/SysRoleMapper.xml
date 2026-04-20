@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.msb.hjycommunity.system.mapper.SysRoleMapper">
+
+    <select id="selectRolePermissionByUserId" parameterType="long" resultType="string">
+        SELECT
+            DISTINCT sr.role_key
+        FROM sys_role sr
+            LEFT JOIN sys_user_role sur ON sr.role_id = sur.role_id
+            LEFT JOIN sys_user su ON sur.user_id = su.user_id
+        WHERE sur.user_id = #{userId}
+    </select>
+
+
+</mapper>
