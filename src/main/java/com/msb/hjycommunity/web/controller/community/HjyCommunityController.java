@@ -9,6 +9,7 @@ import com.msb.hjycommunity.community.domain.vo.HjyCommunityVo;
 import com.msb.hjycommunity.community.service.HjyCommunityService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -32,6 +33,7 @@ public class HjyCommunityController extends BaseController {
      * @return
      */
     @GetMapping("/list")
+    @PreAuthorize("@pe.hasPerms('system:community:list')")
     public PageResult list(HjyCommunity hjyCommunity) {
         // 使用BaseController的startPage方法
         startPage();

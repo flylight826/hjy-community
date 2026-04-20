@@ -18,7 +18,7 @@ import java.time.Duration;
  * @Date 2026/4/18 - 04 - 18 - 下午9:50
  * @Description com.msb.hjycommunity.web.controller.common
  */
-@RestController
+@RestController("")
 public class CaptchaController {
     @Autowired
     private RedisTemplate redisTemplate;

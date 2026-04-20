@@ -45,7 +45,7 @@ public class SysPermissionService {
     public Set<String> getMenuPermission(SysUser user){
         Set<String> perms = new HashSet<>();
         if(user.isAdmin()){
-            perms.add("*.*.*");
+            perms.add("*:*:*");
         }else {
             perms = sysMenuService.selectMenuPermsByUserId(user.getUserId());
         }

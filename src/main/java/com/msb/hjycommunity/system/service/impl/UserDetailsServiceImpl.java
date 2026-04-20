@@ -4,6 +4,7 @@ import com.msb.hjycommunity.common.core.exception.BaseException;
 import com.msb.hjycommunity.common.enums.UserStatus;
 import com.msb.hjycommunity.system.domain.LoginUser;
 import com.msb.hjycommunity.system.domain.SysUser;
+import com.msb.hjycommunity.system.service.SysPermissionService;
 import com.msb.hjycommunity.system.service.SysUserService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,8 +24,13 @@ import java.util.Objects;
 @Service
 @Slf4j
 public class UserDetailsServiceImpl implements UserDetailsService {
+
     @Autowired
     private SysUserService sysUserService;
+
+    @Autowired
+    private SysPermissionService sysPermissionService;
+
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         SysUser user = sysUserService.selectUserByUserName(username);
@@ -42,6 +48,10 @@ public class UserDetailsServiceImpl implements UserDetailsService {
             throw new BaseException("对不起,您的账号: " + username + " 已被停用" );
         }
 
-        return new LoginUser(user);
+        return createLoginUser(user);
+    }
+
+    private UserDetails createLoginUser(SysUser user) {
+        return new LoginUser(user,sysPermissionService.getMenuPermission(user));
     }
 }

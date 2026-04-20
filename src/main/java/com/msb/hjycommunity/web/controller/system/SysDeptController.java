@@ -4,6 +4,7 @@ import com.msb.hjycommunity.common.core.domain.BaseResponse;
 import com.msb.hjycommunity.system.domain.SysDept;
 import com.msb.hjycommunity.system.service.SysDeptService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -21,6 +22,7 @@ public class SysDeptController {
     private SysDeptService sysDeptService;
 
     @GetMapping("/list")
+    @PreAuthorize("@pe.hasPerms('system:dept:list')")
     public BaseResponse findAll(SysDept sysDept) {
         return BaseResponse.success(sysDeptService.findAll(sysDept));
     }

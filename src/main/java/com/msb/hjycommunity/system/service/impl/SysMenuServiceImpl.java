@@ -31,7 +31,7 @@ public class SysMenuServiceImpl implements SysMenuService {
         List<String> menuList = sysMenuMapper.selectMenuPermissionByUserId(userId);
         HashSet<String> menuSet = new HashSet<String>();
         for (String menu : menuList) {
-            if(StringUtils.isNotBlank(menu)){
+            if (StringUtils.isNotBlank(menu)) {
                 menuSet.add(menu);
             }
         }
@@ -41,13 +41,13 @@ public class SysMenuServiceImpl implements SysMenuService {
     @Override
     public List<SysMenu> selectMenuTreeByUserId(Long userId) {
         List<SysMenu> menus = null;
-        if(userId != null && 1L == userId){
+        if (userId != null && 1L == userId) {
             menus = sysMenuMapper.selectMenuTreeAll();
-        }else {
+        } else {
             menus = sysMenuMapper.selectMenuTreeByUserId(userId);
         }
 
-        return getChildPerms(menus,0);
+        return getChildPerms(menus, 0);
     }
 
     @Override
@@ -64,11 +64,11 @@ public class SysMenuServiceImpl implements SysMenuService {
             //设置是否隐藏 ,隐藏后侧边栏不会出现
             routerVo.setHidden("1".equals(menu.getVisible()));
             //基础元素
-            routerVo.setMeta(new MetaVo(menu.getMenuName(),menu.getIcon(),"1".equals(menu.getIsCache())));
+            routerVo.setMeta(new MetaVo(menu.getMenuName(), menu.getIcon(), "1".equals(menu.getIsCache())));
             //子菜单
             List<SysMenu> subMenus = menu.getChildren();
             //子菜单不为空 && 类型为M 菜单类型（目录 顶级父菜单）
-            if(!subMenus.isEmpty()&&subMenus.size()>0&&UserConstants.TYPE_DIR.equals(menu.getMenuType())){
+            if (subMenus != null & !subMenus.isEmpty() && UserConstants.TYPE_DIR.equals(menu.getMenuType())) {
                 routerVo.setAlwaysShow(true);  //下面有子路由
                 routerVo.setRedirect("noRedirect");  //在导航栏中不可点击
                 routerVo.setChildren(buildMenus(subMenus));  //递归设置子菜单
@@ -80,12 +80,13 @@ public class SysMenuServiceImpl implements SysMenuService {
 
     /**
      * 获取组件信息
+     *
      * @param menu 菜单信息
      * @return 组件信息
      */
     private String getComponent(SysMenu menu) {
         String component = UserConstants.LAYOUT;
-        if(StringUtils.isNotBlank(menu.getComponent())){
+        if (StringUtils.isNotBlank(menu.getComponent())) {
             component = menu.getComponent();
         } else if (menu.getParentId().intValue() != 0 && UserConstants.TYPE_DIR.equals(menu.getMenuType())) {
             component = UserConstants.PARENT_VIEW;
@@ -95,13 +96,14 @@ public class SysMenuServiceImpl implements SysMenuService {
 
     /**
      * 获取路由地址
+     *
      * @param menu 菜单信息
      * @return 路由地址
      */
     private String getRoutePath(SysMenu menu) {
         String routerPath = menu.getPath();
         //非外链 并且是一级目录,菜单类型为 M(目录)
-        if(menu.getParentId().intValue() == 0 && UserConstants.TYPE_DIR.equals(menu.getMenuType())){
+        if (menu.getParentId().intValue() == 0 && UserConstants.TYPE_DIR.equals(menu.getMenuType())) {
             routerPath = "/" + menu.getPath();
         }
         return routerPath;
@@ -109,6 +111,7 @@ public class SysMenuServiceImpl implements SysMenuService {
 
     /**
      * 获取路由名称
+     *
      * @param menu 菜单信息
      * @return 路由名称
      */
@@ -119,6 +122,7 @@ public class SysMenuServiceImpl implements SysMenuService {
 
     /**
      * 根据父节点ID 获取所有子节点
+     *
      * @param menus
      * @param parentId 传入的父节点Id
      * @return
@@ -126,29 +130,31 @@ public class SysMenuServiceImpl implements SysMenuService {
     private List<SysMenu> getChildPerms(List<SysMenu> menus, int parentId) {
         List<SysMenu> menusList = new ArrayList<SysMenu>();
         menus.stream().filter(m -> m.getParentId() == parentId)
-                        .forEach(m -> {
-                            recursionFn(menus,m);
-                            menusList.add(m);
-                        });
+                .forEach(m -> {
+                    recursionFn(menus, m);
+                    menusList.add(m);
+                });
         return menusList;
     }
 
     /**
      * 递归获取子菜单
+     *
      * @param menus
      * @param m
      */
     private void recursionFn(List<SysMenu> menus, SysMenu m) {
         //得到子节点列表,保存到父菜单的children中
-        List<SysMenu> childList = getChildList(menus,m);
+        List<SysMenu> childList = getChildList(menus, m);
         m.setChildren(childList);
-        for(SysMenu child : childList){
-            recursionFn(menus,child);
+        for (SysMenu child : childList) {
+            recursionFn(menus, child);
         }
     }
 
     /**
      * 得到子节点列表
+     *
      * @param menus
      * @param m
      * @return 子菜单集合
