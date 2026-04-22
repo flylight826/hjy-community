@@ -60,6 +60,12 @@ public class BaseEntity implements Serializable {
     /** 备注 */
     private String remark;
 
+    @TableField(exist = false)
+    private String beginTime;
+
+    @TableField(exist = false)
+    private String endTime;
+
 
 
 }

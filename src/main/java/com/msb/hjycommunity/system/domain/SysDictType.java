@@ -36,24 +36,6 @@ public class SysDictType extends BaseEntity {
     private String status;
 
     private String remark;
-    private String beginTime;
-    private String endTime;
-
-    public String getBeginTime() {
-        return beginTime;
-    }
-
-    public void setBeginTime(String beginTime) {
-        this.beginTime = beginTime;
-    }
-
-    public String getEndTime() {
-        return endTime;
-    }
-
-    public void setEndTime(String endTime) {
-        this.endTime = endTime;
-    }
 
     @Override
     public String getRemark() {
