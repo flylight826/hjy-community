@@ -27,6 +27,11 @@ import java.util.Set;
 public class LoginUser implements UserDetails {
 
     private SysUser user;
+
+    public void setToken(String token) {
+        this.token = token;
+    }
+
     private String token;
     private Long loginTime;
     private Long expireTime;
