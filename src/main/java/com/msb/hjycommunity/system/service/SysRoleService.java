@@ -87,7 +87,7 @@ public interface SysRoleService {
      * @param role 角色信息
      * @return 结果
      */
-    // public int insertRole(SysRole role);
+    public int insertRole(SysRole role);
 
     /**
      * 修改保存角色信息
@@ -95,7 +95,7 @@ public interface SysRoleService {
      * @param role 角色信息
      * @return 结果
      */
-    // public int updateRole(SysRole role);
+    public int updateRole(SysRole role);
 
     /**
      * 修改角色状态

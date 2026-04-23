@@ -3,9 +3,9 @@ package com.msb.hjycommunity.system.service.impl;
 import com.msb.hjycommunity.common.constant.UserConstants;
 import com.msb.hjycommunity.common.core.exception.CustomException;
 import com.msb.hjycommunity.system.domain.SysRole;
-// import com.msb.hjycommunity.system.domain.SysRoleMenu;
+import com.msb.hjycommunity.system.domain.SysRoleMenu;
 import com.msb.hjycommunity.system.mapper.SysRoleMapper;
-// import com.msb.hjycommunity.system.mapper.SysRoleMenuMapper;
+import com.msb.hjycommunity.system.mapper.SysRoleMenuMapper;
 import com.msb.hjycommunity.system.mapper.SysUserRoleMapper;
 import com.msb.hjycommunity.system.service.SysRoleService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -32,7 +32,7 @@ public class SysRoleServiceImpl implements SysRoleService {
         HashSet<String> permsSet = new HashSet<>();
 
         for (String roleKey : list) {
-            if(!StringUtils.isEmpty(roleKey)){
+            if (!StringUtils.isEmpty(roleKey)) {
                 permsSet.add(roleKey);
             }
         }
@@ -45,8 +45,7 @@ public class SysRoleServiceImpl implements SysRoleService {
      * @return 角色列表
      */
     @Override
-    public List<SysRole> selectRoleAll()
-    {
+    public List<SysRole> selectRoleAll() {
         return roleMapper.selectRoleList(new SysRole());
     }
 
@@ -57,8 +56,7 @@ public class SysRoleServiceImpl implements SysRoleService {
      * @return 选中角色ID列表
      */
     @Override
-    public List<Integer> selectRoleListByUserId(Long userId)
-    {
+    public List<Integer> selectRoleListByUserId(Long userId) {
         return roleMapper.selectRoleListByUserId(userId);
     }
 
@@ -72,8 +70,7 @@ public class SysRoleServiceImpl implements SysRoleService {
      * @return 角色数据集合信息
      */
     @Override
-    public List<SysRole> selectRoleList(SysRole role)
-    {
+    public List<SysRole> selectRoleList(SysRole role) {
         return roleMapper.selectRoleList(role);
     }
 
@@ -84,8 +81,7 @@ public class SysRoleServiceImpl implements SysRoleService {
      * @return 角色对象信息
      */
     @Override
-    public SysRole selectRoleById(Long roleId)
-    {
+    public SysRole selectRoleById(Long roleId) {
         return roleMapper.selectRoleById(roleId);
     }
 
@@ -96,12 +92,10 @@ public class SysRoleServiceImpl implements SysRoleService {
      * @return 结果
      */
     @Override
-    public String checkRoleNameUnique(SysRole role)
-    {
+    public String checkRoleNameUnique(SysRole role) {
         Long roleId = Objects.isNull(role.getRoleId()) ? -1L : role.getRoleId();
         SysRole info = roleMapper.checkRoleNameUnique(role.getRoleName());
-        if (!Objects.isNull(info) && info.getRoleId().longValue() != roleId.longValue())
-        {
+        if (!Objects.isNull(info) && info.getRoleId().longValue() != roleId.longValue()) {
             return UserConstants.NOT_UNIQUE;
         }
         return UserConstants.UNIQUE;
@@ -114,12 +108,10 @@ public class SysRoleServiceImpl implements SysRoleService {
      * @return 结果
      */
     @Override
-    public String checkRoleKeyUnique(SysRole role)
-    {
+    public String checkRoleKeyUnique(SysRole role) {
         Long roleId = Objects.isNull(role.getRoleId()) ? -1L : role.getRoleId();
         SysRole info = roleMapper.checkRoleKeyUnique(role.getRoleKey());
-        if (!Objects.isNull(info) && info.getRoleId().longValue() != roleId.longValue())
-        {
+        if (!Objects.isNull(info) && info.getRoleId().longValue() != roleId.longValue()) {
             return UserConstants.NOT_UNIQUE;
         }
         return UserConstants.UNIQUE;
@@ -131,11 +123,9 @@ public class SysRoleServiceImpl implements SysRoleService {
      * @param role 角色信息
      */
     @Override
-    public void checkRoleAllowed(SysRole role)
-    {
-        if (!Objects.isNull(role.getRoleId()) && role.isAdmin())
-        {
-            throw new CustomException("不允许操作超级管理员角色",500);
+    public void checkRoleAllowed(SysRole role) {
+        if (!Objects.isNull(role.getRoleId()) && role.isAdmin()) {
+            throw new CustomException("不允许操作超级管理员角色", 500);
         }
     }
 
@@ -146,8 +136,7 @@ public class SysRoleServiceImpl implements SysRoleService {
      * @return 结果
      */
     @Override
-    public int countUserRoleByRoleId(Long roleId)
-    {
+    public int countUserRoleByRoleId(Long roleId) {
         return userRoleMapper.countUserRoleByRoleId(roleId);
     }
 
@@ -158,8 +147,7 @@ public class SysRoleServiceImpl implements SysRoleService {
      * @return 结果
      */
     @Override
-    public int updateRoleStatus(SysRole role)
-    {
+    public int updateRoleStatus(SysRole role) {
         return roleMapper.updateRole(role);
     }
 
@@ -170,8 +158,7 @@ public class SysRoleServiceImpl implements SysRoleService {
      * @return 结果
      */
     @Override
-    public int deleteRoleById(Long roleId)
-    {
+    public int deleteRoleById(Long roleId) {
         return roleMapper.deleteRoleById(roleId);
     }
 
@@ -183,73 +170,70 @@ public class SysRoleServiceImpl implements SysRoleService {
      * @return 结果
      */
     @Override
-    public int deleteRoleByIds(Long[] roleIds)
-    {
-        for (Long roleId : roleIds)
-        {
+    public int deleteRoleByIds(Long[] roleIds) {
+        for (Long roleId : roleIds) {
             checkRoleAllowed(new SysRole(roleId));
             SysRole role = selectRoleById(roleId);
-            if (countUserRoleByRoleId(roleId) > 0)
-            {
-                throw new CustomException(role.getRoleName() + "已分配,不能删除",500);
+            if (countUserRoleByRoleId(roleId) > 0) {
+                throw new CustomException(role.getRoleName() + "已分配,不能删除", 500);
             }
         }
         return roleMapper.deleteRoleByIds(roleIds);
     }
 
 
-//    /**
-//     * 新增保存角色信息
-//     *
-//     * @param role 角色信息
-//     * @return 结果
-//     */
-//    @Override
-//    @Transactional
-//    public int insertRole(SysRole role) {
-//        //新增角色
-//        roleMapper.insertRole(role);
-//
-//        //新增角色菜单关联
-//        return insertRoleMenu(role);
-//    }
+    /**
+     * 新增保存角色信息
+     *
+     * @param role 角色信息
+     * @return 结果
+     */
+    @Override
+    @Transactional
+    public int insertRole(SysRole role) {
+        //新增角色
+        roleMapper.insertRole(role);
 
-//    @Autowired
-//    private SysRoleMenuMapper roleMenuMapper;
+        //新增角色菜单关联
+        return insertRoleMenu(role);
+    }
 
-//    /**
-//     * 新增角色菜单
-//     */
-    //    public int insertRoleMenu(SysRole role) {
-//
-//        int row = 1;
-//
-//        List<SysRoleMenu> list = new ArrayList<>();
-//        for (Long menuId : role.getMenuIds()) {
-//            SysRoleMenu sysRoleMenu = new SysRoleMenu();
-//            sysRoleMenu.setMenuId(menuId);
-//            sysRoleMenu.setRoleId(role.getRoleId());
-//
-//            list.add(sysRoleMenu);
-//        }
-//        if(list.size() > 0){
-//            row = roleMenuMapper.batchRoleMenu(list);
-//        }
-//
-//        return row;
-//    }
+    @Autowired
+    private SysRoleMenuMapper roleMenuMapper;
 
-//    /**
-//     * 修改保存角色信息
-//     *
-//     * @param role 角色信息
-//     * @return 结果
-//     */
-//    @Override
-//    public int updateRole(SysRole role) {
-//
-//        roleMapper.updateRole(role);
-//        roleMenuMapper.deleteRoleMenuByRoleId(role.getRoleId());
-//        return insertRoleMenu(role);
-//    }
+    /**
+     * 新增角色菜单
+     */
+    public int insertRoleMenu(SysRole role) {
+
+        int row = 1;
+
+        List<SysRoleMenu> list = new ArrayList<>();
+        for (Long menuId : role.getMenuIds()) {
+            SysRoleMenu sysRoleMenu = new SysRoleMenu();
+            sysRoleMenu.setMenuId(menuId);
+            sysRoleMenu.setRoleId(role.getRoleId());
+
+            list.add(sysRoleMenu);
+        }
+        if (list.size() > 0) {
+            row += roleMenuMapper.batchRoleMenu(list);
+        }
+
+        return row;
+    }
+
+    /**
+     * 修改保存角色信息
+     *
+     * @param role 角色信息
+     * @return 结果
+     */
+    @Override
+    public int updateRole(SysRole role) {
+
+        roleMapper.updateRole(role);
+        roleMenuMapper.deleteRoleMenuByRoleId(role.getRoleId());
+        return insertRoleMenu(role);
+    }
 }

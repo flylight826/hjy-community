@@ -30,6 +30,14 @@
     </resultMap>
 
 
+    <select id="selectRolePermissionByUserId" parameterType="long" resultType="string">
+        SELECT
+            DISTINCT sr.role_key
+        FROM sys_role sr
+            LEFT JOIN sys_user_role sur ON sr.role_id = sur.role_id
+            LEFT JOIN sys_user su ON sur.user_id = su.user_id
+        WHERE sur.user_id = #{userId}
+    </select>
 
     <sql id="selectRoleVo">
 	    select distinct r.role_id, r.role_name, r.role_key, r.role_sort, r.data_scope, r.menu_check_strictly, r.dept_check_strictly,
